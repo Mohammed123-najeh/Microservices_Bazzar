@@ -1,0 +1,103 @@
+### Performance Testing for Bazar Gateway Service
+### This file can be used with VS Code REST Client extension or similar tools
+
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+### Variables
+@bookId = 1
+@topic = distributed systems
+
+#########################################
+# Test 1: Cache Miss - First Request
+#########################################
+
+### Get Book Info (Cache Miss)
+# @name bookInfoCacheMiss
+GET {{baseUrl}}/books/info/{{bookId}}
+Accept: {{contentType}}
+
+#########################################
+# Test 2: Cache Hit - Second Request
+#########################################
+
+### Get Book Info (Cache Hit)
+# @name bookInfoCacheHit
+GET {{baseUrl}}/books/info/{{bookId}}
+Accept: {{contentType}}
+
+#########################################
+# Test 3: Search Books by Topic (Cache Miss)
+#########################################
+
+### Search Books by Topic
+# @name searchBooksCacheMiss
+GET {{baseUrl}}/books/search/{{topic}}
+Accept: {{contentType}}
+
+#########################################
+# Test 4: Search Books (Cache Hit)
+#########################################
+
+### Search Books by Topic (Cache Hit)
+# @name searchBooksCacheHit
+GET {{baseUrl}}/books/search/{{topic}}
+Accept: {{contentType}}
+
+#########################################
+# Test 5: Update Book Cost (Invalidates Cache)
+#########################################
+
+### Update Book Cost
+# @name updateBookCost
+PATCH {{baseUrl}}/books/cost/{{bookId}}
+Content-Type: {{contentType}}
+
+{
+    "cost": 35
+}
+
+#########################################
+# Test 6: Get Book Info After Invalidation (Cache Miss)
+#########################################
+
+### Get Book Info After Cache Invalidation
+# @name bookInfoAfterInvalidation
+GET {{baseUrl}}/books/info/{{bookId}}
+Accept: {{contentType}}
+
+#########################################
+# Test 7: Purchase Book (Updates Stock, Invalidates Cache)
+#########################################
+
+### Purchase Book
+# @name purchaseBook
+POST {{baseUrl}}/purchase/{{bookId}}
+Accept: {{contentType}}
+
+#########################################
+# Test 8: Update Book Stock
+#########################################
+
+### Increase Book Stock
+# @name increaseStock
+PATCH {{baseUrl}}/books/stock/{{bookId}}
+Content-Type: {{contentType}}
+
+{
+    "increase": 5
+}
+
+#########################################
+# Test 9: Decrease Book Stock
+#########################################
+
+### Decrease Book Stock
+# @name decreaseStock
+PATCH {{baseUrl}}/books/stock/{{bookId}}
+Content-Type: {{contentType}}
+
+{
+    "decrease": 1
+}
+

@@ -1,0 +1,364 @@
+{
+	"info": {
+		"_postman_id": "bazar-gateway-collection",
+		"name": "Bazar Gateway Service - Complete API",
+		"description": "Complete API collection for testing Bazar Gateway Service with replication and caching",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Gateway Info",
+			"item": [
+				{
+					"name": "Get Gateway Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": [""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Catalog - Read Operations",
+			"item": [
+				{
+					"name": "Search Books by Topic",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/books/search/distributed systems",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["books", "search", "distributed systems"]
+						},
+						"description": "Search books by topic. This is cached."
+				},
+				{
+					"name": "Search Books - Undergraduate School",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/books/search/undergraduate school",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["books", "search", "undergraduate school"]
+						}
+				},
+				{
+					"name": "Get Book Info by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/books/info/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["books", "info", "1"]
+						},
+						"description": "Get book information by ID. This is cached."
+				},
+				{
+					"name": "Get Book Info by ID - 2",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/books/info/2",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["books", "info", "2"]
+						}
+				}
+			]
+		},
+		{
+			"name": "Catalog - Write Operations",
+			"item": [
+				{
+					"name": "Update Book Cost",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"cost\": 35\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/books/cost/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["books", "cost", "1"]
+						},
+						"description": "Update book cost. This invalidates cache before write."
+				},
+				{
+					"name": "Increase Book Stock",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"increase\": 5\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/books/stock/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["books", "stock", "1"]
+						},
+						"description": "Increase book stock. This invalidates cache before write."
+				},
+				{
+					"name": "Decrease Book Stock",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"decrease\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/books/stock/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["books", "stock", "1"]
+						},
+						"description": "Decrease book stock. This invalidates cache before write."
+				}
+			]
+		},
+		{
+			"name": "Order Operations",
+			"item": [
+				{
+					"name": "Purchase Book",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/purchase/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["purchase", "1"]
+						},
+						"description": "Purchase a book. This will update stock and invalidate cache."
+				},
+				{
+					"name": "Purchase Book - 2",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/purchase/2",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["purchase", "2"]
+						}
+				}
+			]
+		},
+		{
+			"name": "Performance Metrics",
+			"item": [
+				{
+					"name": "Get Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/metrics",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["metrics"]
+						},
+						"description": "Get performance metrics (cached, uncached, cache miss, invalidation)"
+				},
+				{
+					"name": "Get Metrics CSV",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/metrics/csv",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["metrics", "csv"]
+						},
+						"description": "Export metrics as CSV for plotting"
+				},
+				{
+					"name": "Reset Metrics",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/metrics/reset",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["metrics", "reset"]
+						},
+						"description": "Reset all performance metrics"
+				},
+				{
+					"name": "Toggle Cache",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/cache/toggle",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "3000",
+							"path": ["cache", "toggle"]
+						},
+						"description": "Toggle cache on/off for performance comparison"
+				}
+			]
+		},
+		{
+			"name": "Testing Scenarios",
+			"item": [
+				{
+					"name": "Test Cache Hit",
+					"item": [
+						{
+							"name": "1. First Request (Cache Miss)",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/books/info/1",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "3000",
+									"path": ["books", "info", "1"]
+								}
+							}
+						},
+						{
+							"name": "2. Second Request (Cache Hit)",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/books/info/1",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "3000",
+									"path": ["books", "info", "1"]
+								}
+							}
+						},
+						{
+							"name": "3. Check Metrics",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/metrics",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "3000",
+									"path": ["metrics"]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Test Cache Invalidation",
+					"item": [
+						{
+							"name": "1. Get Book Info (Cache)",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/books/info/1",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "3000",
+									"path": ["books", "info", "1"]
+								}
+							}
+						},
+						{
+							"name": "2. Update Book Cost (Invalidates Cache)",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"cost\": 40\n}"
+								},
+								"url": {
+									"raw": "http://localhost:3000/books/cost/1",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "3000",
+									"path": ["books", "cost", "1"]
+								}
+							}
+						},
+						{
+							"name": "3. Get Book Info Again (Cache Miss)",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3000/books/info/1",
+									"protocol": "http",
+									"host": ["localhost"],
+									"port": "3000",
+									"path": ["books", "info", "1"]
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}
+

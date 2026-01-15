@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bazar-Catlog-Service", "Bazar-Catlog-Service\Bazar-Catlog-Service.csproj", "{132C659A-4368-4CE5-82CB-26F336A26C1C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{132C659A-4368-4CE5-82CB-26F336A26C1C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{132C659A-4368-4CE5-82CB-26F336A26C1C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{132C659A-4368-4CE5-82CB-26F336A26C1C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{132C659A-4368-4CE5-82CB-26F336A26C1C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
